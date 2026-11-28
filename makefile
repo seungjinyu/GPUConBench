@@ -1,28 +1,29 @@
-.PHONY: all tcp shm shmr shms clean streamlit
+.PHONY: all tcp shm shmr shms clean streamlit condasetup
 
-all: tcp shm 
+CONDA_ENV ?= gpuconbench
 
+all: tcp shm
 
-
-tcp: 
-	@mkdir -p build 
+tcp:
+	@mkdir -p build
 	go build -o build/gpuconbench ./cmd/demo
 
-shm: 
-	@mkdir -p build 
+shm:
+	@mkdir -p build
 	go build -o build/shmbench ./cmd/shmbench
 
 shmr:
 	./build/shmbench receiver
-	
+
 shms:
 	./build/shmbench sender
 
 clean:
 	rm -rf build
 
-# Streamlit Dashboard
-CONDA_ENV := gpuconbench
+# Setup Conda
+condasetup:
+	conda env create -f environment.yml
 
 streamlit:
 	conda run --no-capture-output -n $(CONDA_ENV) python -m streamlit run analysis/unified/dashboard/app_step4.py --server.port 8508
