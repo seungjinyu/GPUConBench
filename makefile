@@ -1,6 +1,8 @@
-.PHONY: all tcp shm shmr shms clean 
+.PHONY: all tcp shm shmr shms clean streamlit
 
 all: tcp shm 
+
+
 
 tcp: 
 	@mkdir -p build 
@@ -18,3 +20,9 @@ shms:
 
 clean:
 	rm -rf build
+
+# Streamlit Dashboard
+CONDA_ENV := gpuconbench
+
+streamlit:
+	conda run --no-capture-output -n $(CONDA_ENV) python -m streamlit run analysis/unified/dashboard/app_step4.py --server.port 8508
